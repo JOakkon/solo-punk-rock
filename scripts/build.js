@@ -18,6 +18,9 @@ const OUTPUT_DIR_ES = path.join(__dirname, '../es/articulo');
 const OUTPUT_DIR_EN = path.join(__dirname, '../en/articulo');
 const SITEMAP_FILE = path.join(__dirname, '../sitemap.xml');
 
+// GA4 Configuration
+const GA4_ID = 'G-XEZSRYBM96';
+
 // Helper: escape HTML for attribute values
 function escapeHtml(text) {
   return String(text)
@@ -239,6 +242,19 @@ function injectJsonLd(html, jsonLdStrings) {
   return html.replace('</head>', `${combined}\n</head>`);
 }
 
+// GA4 Analytics injection
+function injectGA4(html) {
+  const ga4Script = `<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=${GA4_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '${GA4_ID}');
+</script>`;
+  return html.replace('</head>', `${ga4Script}\n</head>`);
+}
+
 // Helper: replace placeholders in template
 function renderArticle(template, article, lang, allArticles, currentIndex) {
   const data = article[lang];
@@ -403,6 +419,9 @@ function renderArticle(template, article, lang, allArticles, currentIndex) {
   // Inject JSON-LD
   html = injectJsonLd(html, jsonLd);
 
+  // Inject GA4
+  html = injectGA4(html);
+
   return html;
 }
 
@@ -489,6 +508,9 @@ function renderHomepage(templatePath, lang, articles) {
 
   // Inject JSON-LD
   html = injectJsonLd(html, jsonLd);
+
+  // Inject GA4
+  html = injectGA4(html);
 
   return html;
 }
