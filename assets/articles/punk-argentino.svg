@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <filter id="photocopy" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="5" result="noise" stitchTiles="stitch"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feBlend in="SourceGraphic" in2="noise" mode="multiply"/>
+      <feComponentTransfer>
+        <feFuncR type="discrete" tableValues="0 0.2 0.5 0.8 1"/>
+        <feFuncG type="discrete" tableValues="0 0.2 0.5 0.8 1"/>
+        <feFuncB type="discrete" tableValues="0 0.2 0.5 0.8 1"/>
+      </feComponentTransfer>
+    </filter>
+    <pattern id="paper" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#f0ebe0"/>
+      <circle cx="2" cy="2" r="1" fill="#d4ccc0" opacity="0.3"/>
+      <circle cx="8" cy="8" r="1" fill="#d4ccc0" opacity="0.3"/>
+    </pattern>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a1a1a"/>
+      <stop offset="50%" stop-color="#1a0a0a"/>
+      <stop offset="100%" stop-color="#0a0a0a"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Dark paper background -->
+  <rect width="1200" height="630" fill="url(#paper)"/>
+  
+  <!-- Night sky / venue -->
+  <rect x="50" y="50" width="1100" height="530" fill="url(#sky)" rx="4" stroke="#332" stroke-width="2"/>
+  <rect x="54" y="54" width="1092" height="522" fill="none" stroke="#442" stroke-width="1" stroke-dasharray="4 4" rx="2"/>
+  
+  <!-- Silhouette crowd -->
+  <g fill="#111" opacity="0.8" filter="url(#photocopy)">
+    <!-- Front row -->
+    <path d="M100,500 L120,420 L140,440 L160,410 L180,430 L200,400 L220,420 L240,390 L260,410 L280,380 L300,400 L320,370 L340,390 L360,360 L380,380 L400,350 L420,370 L440,340 L460,360 L480,330 L500,350 L520,320 L540,340 L560,310 L580,330 L600,300 L620,320 L640,290 L660,310 L680,280 L700,300 L720,270 L740,290 L760,260 L780,280 L800,250 L820,270 L840,240 L860,260 L880,230 L900,250 L920,220 L940,240 L960,210 L980,230 L1000,200 L1020,220 L1040,190 L1060,210 L1080,180 L1100,200 V530 Z"/>
+    <!-- Second row -->
+    <path d="M120,480 L140,410 L160,430 L180,400 L200,420 L220,390 L240,410 L260,380 L280,400 L300,370 L320,390 L340,360 L360,380 L380,350 L400,370 L420,340 L440,360 L460,330 L480,350 L500,320 L520,340 L540,310 L560,330 L580,300 L600,320 L620,290 L640,310 L660,280 L680,300 L700,270 L720,290 L740,260 L760,280 L780,250 L800,270 L820,240 L840,260 L860,230 L880,250 L900,220 L920,240 L940,210 L960,230 L980,200 L1000,220 L1020,190 L1040,210 L1060,180 L1080,200 L1100,170 V530 Z" opacity="0.5"/>
+  </g>
+  
+  <!-- Stage lights -->
+  <g fill="#d62828" opacity="0.9">
+    <polygon points="600,100 580,160 620,160"/>
+    <polygon points="400,120 385,170 415,170"/>
+    <polygon points="800,120 785,170 815,170"/>
+    <polygon points="300,140 288,185 312,185"/>
+    <polygon points="900,140 888,185 912,185"/>
+  </g>
+  
+  <!-- Mic stand -->
+  <g stroke="#555" stroke-width="3" fill="none" filter="url(#photocopy)">
+    <path d="M590,200 L590,450"/>
+    <circle cx="590" cy="200" r="18" stroke="#333" stroke-width="4"/>
+    <path d="M550,180 Q590,160 630,180" stroke="#444" stroke-width="2"/>
+  </g>
+  
+  <!-- Argentine flag colors subtle -->
+  <g opacity="0.15" filter="url(#photocopy)">
+    <rect x="50" y="50" width="1100" height="120" fill="#75AADB"/>
+    <rect x="50" y="170" width="1100" height="40" fill="#FFFFFF"/>
+    <rect x="50" y="210" width="1100" height="120" fill="#75AADB"/>
+    <!-- Sun of May -->
+    <circle cx="600" cy="190" r="20" fill="#F8D01E"/>
+    <g stroke="#F8D01E" stroke-width="2">
+      <line x1="600" y1="165" x2="600" y2="150"/>
+      <line x1="600" y1="215" x2="600" y2="230"/>
+      <line x1="575" y1="190" x2="560" y2="190"/>
+      <line x1="625" y1="190" x2="640" y2="190"/>
+      <line x1="580" y1="175" x2="570" y2="165"/>
+      <line x1="620" y1="175" x2="630" y2="165"/>
+      <line x1="580" y1="205" x2="570" y2="215"/>
+      <line x1="620" y1="205" x2="630" y2="215"/>
+    </g>
+  </g>
+  
+  <!-- Band names as flyers/posters -->
+  <g font-family="'Barlow Condensed', Impact, sans-serif" fill="#fff" opacity="0.7" filter="url(#photocopy)">
+    <g transform="rotate(-4 200 200)">
+      <rect x="150" y="160" width="180" height="60" fill="#111" stroke="#d62828" stroke-width="2"/>
+      <text x="240" y="200" text-anchor="middle" font-size="22" font-weight="900" letter-spacing="-1">LOS VIOLADORES</text>
+      <text x="240" y="218" text-anchor="middle" font-size="11" font-family="'DM Mono', monospace" fill="#d62828">1983 · UBÚ RECORDS</text>
+    </g>
+    
+    <g transform="rotate(3 950 220)">
+      <rect x="900" y="180" width="180" height="70" fill="#111" stroke="#d62828" stroke-width="2"/>
+      <text x="990" y="215" text-anchor="middle" font-size="18" font-weight="900" letter-spacing="-1">ATTAQUE 77</text>
+      <text x="990" y="235" text-anchor="middle" font-size="10" font-family="'DM Mono', monospace" fill="#d62828">1987 · PRIMER DISCO</text>
+    </g>
+    
+    <g transform="rotate(-2 300 450)">
+      <rect x="250" y="420" width="160" height="60" fill="#111" stroke="#d62828" stroke-width="2"/>
+      <text x="330" y="455" text-anchor="middle" font-size="20" font-weight="900" letter-spacing="-1">FLEMA</text>
+      <text x="330" y="472" text-anchor="middle" font-size="10" font-family="'DM Mono', monospace" fill="#d62828">1988 · PUNK ROCK</text>
+    </g>
+    
+    <g transform="rotate(2 850 480)">
+      <rect x="800" y="440" width="160" height="60" fill="#111" stroke="#d62828" stroke-width="2"/>
+      <text x="880" y="475" text-anchor="middle" font-size="16" font-weight="900" letter-spacing="-1">2 MINUTOS</text>
+      <text x="880" y="492" text-anchor="middle" font-size="10" font-family="'DM Mono', monospace" fill="#d62828">VALENCIA · 1987</text>
+    </g>
+    
+    <g transform="rotate(-1 600 350)">
+      <rect x="520" y="320" width="200" height="50" fill="#d62828" stroke="#fff" stroke-width="2"/>
+      <text x="620" y="352" text-anchor="middle" font-size="18" font-weight="900" fill="#fff" letter-spacing="2">CEMENTO</text>
+      <text x="620" y="365" text-anchor="middle" font-size="9" font-family="'DM Mono', monospace" fill="#fff" opacity="0.8">EL TEMPLO DEL ROCK · 1985-2004</text>
+    </g>
+  </g>
+  
+  <!-- Tape strips -->
+  <g fill="#fff9c4" opacity="0.95" filter="url(#photocopy)">
+    <rect x="80" y="80" width="140" height="28" transform="rotate(-5 80 80)"/>
+    <text x="150" y="98" text-anchor="middle" font="11px 'DM Mono', monospace" fill="#222" transform="rotate(-5 150 90)">ARCHIVO 1983</text>
+    
+    <rect x="980" y="70" width="140" height="28" transform="rotate(3 980 70)"/>
+    <text x="1050" y="88" text-anchor="middle" font="11px 'DM Mono', monospace" fill="#222" transform="rotate(3 1050 80)">MEMORIA ACTIVA</text>
+    
+    <rect x="50" y="500" width="120" height="24" transform="rotate(-3 50 500)"/>
+    <text x="110" y="516" text-anchor="middle" font="10px 'DM Mono', monospace" fill="#222" transform="rotate(-3 110 510)">NO OLVIDAR</text>
+    
+    <rect x="1030" y="510" width="120" height="24" transform="rotate(2 1030 510)"/>
+    <text x="1090" y="526" text-anchor="middle" font="10px 'DM Mono', monospace" fill="#222" transform="rotate(2 1090 520)">RESISTENCIA</text>
+  </g>
+  
+  <!-- Push pins -->
+  <g>
+    <circle cx="100" cy="60" r="5" fill="#d62828"/><circle cx="100" cy="60" r="1.5" fill="#fff" opacity="0.4"/>
+    <circle cx="1100" cy="55" r="5" fill="#d62828"/><circle cx="1100" cy="55" r="1.5" fill="#fff" opacity="0.4"/>
+    <circle cx="80" cy="560" r="5" fill="#d62828"/><circle cx="80" cy="560" r="1.5" fill="#fff" opacity="0.4"/>
+    <circle cx="1120" cy="570" r="5" fill="#d62828"/><circle cx="1120" cy="570" r="1.5" fill="#fff" opacity="0.4"/>
+  </g>
+  
+  <!-- Bottom bar -->
+  <rect x="0" y="590" width="1200" height="40" fill="#0a0a0a"/>
+  <text x="600" y="618" text-anchor="middle" font="bold 14px 'Barlow Condensed', sans-serif" fill="#d62828" letter-spacing="3">SOLO PUNK ROCK  •  PUNK ARGENTINO  •  MEMORIA · BARRIO · RESISTENCIA</text>
+</svg>
