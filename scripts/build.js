@@ -11,6 +11,9 @@ const path = require('path');
 const CONTENT_FILE = path.join(__dirname, '../content/articles.json');
 const TEMPLATE_ES = path.join(__dirname, '../es/articulo/index.html');
 const TEMPLATE_EN = path.join(__dirname, '../en/articulo/index.html');
+const HOME_ES = path.join(__dirname, '../es/index.html');
+const HOME_EN = path.join(__dirname, '../en/index.html');
+const ROOT_INDEX = path.join(__dirname, '../index.html');
 const OUTPUT_DIR_ES = path.join(__dirname, '../es/articulo');
 const OUTPUT_DIR_EN = path.join(__dirname, '../en/articulo');
 const SITEMAP_FILE = path.join(__dirname, '../sitemap.xml');
@@ -23,6 +26,17 @@ function escapeHtml(text) {
     .replace(/'/g, '&#39;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
+}
+
+// Helper: escape for JSON-LD (inside script tag)
+function escapeJsonLd(text) {
+  return String(text)
+    .replace(/\\/g, '\\\\')
+    .replace(/"/g, '\\"')
+    .replace(/\n/g, '\\n')
+    .replace(/\r/g, '\\r')
+    .replace(/\t/g, '\\t')
+    .replace(/<\/script>/gi, '<\\/script>');
 }
 
 // Helper: format date for display (ES)
@@ -47,6 +61,182 @@ function articleUrl(slug, lang) {
 // Helper: read template
 function readTemplate(filePath) {
   return fs.readFileSync(filePath, 'utf-8');
+}
+
+// ============================================================
+// SCHEMA.ORG JSON-LD GENERATORS
+// ============================================================
+
+function generateWebSiteSchema(lang) {
+  const baseUrl = 'https://solo-punk-rock.pages.dev';
+  const url = `${baseUrl}/${lang}/`;
+  const name = 'SOLO PUNK ROCK';
+  const description = lang === 'es'
+    ? 'Punk rock sin fronteras: bandas, discos, historia, escena DIY y cultura punk de Argentina, Latinoamérica y el mundo.'
+    : 'Punk rock without borders: bands, records, history, DIY scenes and punk culture from Argentina, Latin America and the world.';
+  
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": name,
+    "url": url,
+    "description": description,
+    "publisher": {
+      "@type": "Organization",
+      "name": "SOLO PUNK ROCK",
+      "url": baseUrl,
+      "logo": {
+        "@type": "ImageObject",
+        "url": `${baseUrl}/assets/og-default.jpg`
+      }
+    },
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": `${baseUrl}/${lang}/search?q={search_term_string}`
+      },
+      "query-input": "required name=search_term_string"
+    },
+    "inLanguage": lang
+  };
+}
+
+function generateOrganizationSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "SOLO PUNK ROCK",
+    "url": "https://solo-punk-rock.pages.dev",
+    "logo": "https://solo-punk-rock.pages.dev/assets/og-default.jpg",
+    "description": "Independent punk rock publication covering international, Argentine and Latin American punk scenes.",
+    "foundingDate": "2026",
+    "sameAs": [
+      "https://github.com/JOakkon/solo-punk-rock"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "editorial",
+      "availableLanguage": ["Spanish", "English"]
+    }
+  };
+}
+
+function generateArticleSchema(article, lang) {
+  const data = article[lang];
+  const slug = article.slug;
+  const url = articleUrl(slug, lang);
+  const baseUrl = 'https://solo-punk-rock.pages.dev';
+  
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": data.title,
+    "description": data.excerpt,
+    "image": data.heroImage.startsWith('http') ? data.heroImage : `${baseUrl}${data.heroImage}`,
+    "datePublished": data.published,
+    "dateModified": data.modified,
+    "author": {
+      "@type": "Organization",
+      "name": data.author,
+      "url": baseUrl
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "SOLO PUNK ROCK",
+      "url": baseUrl,
+      "logo": {
+        "@type": "ImageObject",
+        "url": `${baseUrl}/assets/og-default.jpg`
+      }
+    },
+    "articleSection": data.category,
+    "keywords": data.tags.join(', '),
+    "inLanguage": lang,
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": url
+    }
+  };
+}
+
+function generateBreadcrumbSchema(article, lang) {
+  const slug = article.slug;
+  const url = articleUrl(slug, lang);
+  const baseUrl = 'https://solo-punk-rock.pages.dev';
+  const homeLabel = lang === 'es' ? 'Inicio' : 'Home';
+  const sectionLabel = lang === 'es' ? 'Artículos' : 'Articles';
+  
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": homeLabel,
+        "item": `${baseUrl}/${lang}/`
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": sectionLabel,
+        "item": `${baseUrl}/${lang}/articulo/`
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": article[lang].title,
+        "item": url
+      }
+    ]
+  };
+}
+
+function generateHomepageSchema(lang) {
+  const baseUrl = 'https://solo-punk-rock.pages.dev';
+  const url = `${baseUrl}/${lang}/`;
+  const name = 'SOLO PUNK ROCK';
+  const description = lang === 'es'
+    ? 'Punk rock sin fronteras: bandas, discos, historia, escena DIY y cultura punk de Argentina, Latinoamérica y el mundo.'
+    : 'Punk rock without borders: bands, records, history, DIY scenes and punk culture from Argentina, Latin America and the world.';
+  
+  return {
+    "@context": "https://schema.org",
+    "@type": ["WebSite", "WebPage"],
+    "name": name,
+    "url": url,
+    "description": description,
+    "publisher": {
+      "@type": "Organization",
+      "name": "SOLO PUNK ROCK",
+      "url": baseUrl,
+      "logo": {
+        "@type": "ImageObject",
+        "url": `${baseUrl}/assets/og-default.jpg`
+      }
+    },
+    "inLanguage": lang,
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "SOLO PUNK ROCK",
+      "url": baseUrl
+    }
+  };
+}
+
+// ============================================================
+// RENDER FUNCTIONS
+// ============================================================
+
+function renderJsonLd(obj) {
+  return `<script type="application/ld+json">\n${JSON.stringify(obj, null, 2)}\n</script>`;
+}
+
+function injectJsonLd(html, jsonLdStrings) {
+  // Insert before </head>
+  const combined = jsonLdStrings.join('\n');
+  return html.replace('</head>', `${combined}\n</head>`);
 }
 
 // Helper: replace placeholders in template
@@ -148,6 +338,16 @@ function renderArticle(template, article, lang, allArticles, currentIndex) {
     more_reads: 'More reads'
   };
 
+  // Generate Schema.org JSON-LD
+  const articleSchema = generateArticleSchema(article, lang);
+  const breadcrumbSchema = generateBreadcrumbSchema(article, lang);
+  const orgSchema = generateOrganizationSchema();
+  const jsonLd = [
+    renderJsonLd(articleSchema),
+    renderJsonLd(breadcrumbSchema),
+    renderJsonLd(orgSchema)
+  ];
+
   // Replace all placeholders
   let html = template
     .replace(/{{TITLE}}/g, escapeHtml(data.title))
@@ -199,6 +399,96 @@ function renderArticle(template, article, lang, allArticles, currentIndex) {
     .replace(/{{TICKER}}/g, navLabels.ticker)
     .replace(/{{FOOTER_TEXT}}/g, navLabels.footer)
     .replace(/{{EN_VERSION}}/g, navLabels.en_version);
+
+  // Inject JSON-LD
+  html = injectJsonLd(html, jsonLd);
+
+  return html;
+}
+
+// Generate homepage with Schema.org
+function renderHomepage(templatePath, lang, articles) {
+  const template = readTemplate(templatePath);
+  const baseUrl = 'https://solo-punk-rock.pages.dev';
+  const url = `${baseUrl}/${lang}/`;
+  
+  const navLabels = lang === 'es' ? {
+    actualidad: 'Actualidad',
+    escena: 'Escena',
+    archivo: 'Archivo',
+    cultura: 'Cultura DIY',
+    skip: 'Saltar al contenido',
+    topline1: 'Ruido. Ideas. Autogestión.',
+    topline2: 'Argentina · Latinoamérica · Mundo',
+    tagline: 'Una escena. Miles de voces. Cero permiso.',
+    ticker: 'PUNK ROCK ✳ ARGENTINA ✳ LATINOAMÉRICA ✳ INTERNATIONAL ✳ HAZLO TÚ MISMO ✳',
+    footer: 'Una publicación independiente sobre punk rock.',
+    en_version: 'ENGLISH VERSION'
+  } : {
+    actualidad: 'Latest',
+    escena: 'The scene',
+    archivo: 'Archive',
+    cultura: 'DIY culture',
+    skip: 'Skip to content',
+    topline1: 'Noise. Ideas. Independence.',
+    topline2: 'Argentina · Latin America · Worldwide',
+    tagline: 'One scene. A thousand voices. No permission needed.',
+    ticker: 'PUNK ROCK ✳ ARGENTINA ✳ LATIN AMERICA ✳ INTERNATIONAL ✳ DO IT YOURSELF ✳',
+    footer: 'An independent publication about punk rock.',
+    en_version: 'VERSIÓN EN ESPAÑOL'
+  };
+
+  const description = lang === 'es'
+    ? 'Punk rock sin fronteras: bandas, discos, historia, escena DIY y cultura punk de Argentina, Latinoamérica y el mundo.'
+    : 'Punk rock without borders: bands, records, history, DIY scenes and punk culture from Argentina, Latin America and the world.';
+
+  // Generate JSON-LD for homepage
+  const websiteSchema = generateWebSiteSchema(lang);
+  const orgSchema = generateOrganizationSchema();
+  const jsonLd = [
+    renderJsonLd(websiteSchema),
+    renderJsonLd(orgSchema)
+  ];
+
+  // Build article cards for homepage
+  const articleCards = articles.map(a => `
+    <article class="article">
+      <div class="article-art">${escapeHtml(a[lang].category.charAt(0))}</div>
+      <div class="meta">${escapeHtml(a[lang].category)} · ${escapeHtml(a[lang].tags[0] || '')}</div>
+      <h3>${escapeHtml(a[lang].title)}</h3>
+      <p>${escapeHtml(a[lang].excerpt)}</p>
+    </article>
+  `).join('');
+
+  let html = template
+    .replace(/{{TITLE}}/g, 'SOLO PUNK ROCK — ' + (lang === 'es' ? 'Punk internacional, argentino y latinoamericano' : 'International, Argentine & Latin American Punk'))
+    .replace(/{{DESCRIPTION}}/g, escapeHtml(description))
+    .replace(/{{CANONICAL_URL}}/g, url)
+    .replace(/{{HREFLANG_ES}}/g, `${baseUrl}/es/`)
+    .replace(/{{HREFLANG_EN}}/g, `${baseUrl}/en/`)
+    .replace(/{{OG_TITLE}}/g, escapeHtml('SOLO PUNK ROCK'))
+    .replace(/{{OG_DESCRIPTION}}/g, escapeHtml(description))
+    .replace(/{{OG_URL}}/g, url)
+    .replace(/{{OG_IMAGE}}/g, 'https://solo-punk-rock.pages.dev/assets/og-default.jpg')
+    .replace(/{{TWITTER_TITLE}}/g, escapeHtml('SOLO PUNK ROCK'))
+    .replace(/{{TWITTER_DESCRIPTION}}/g, escapeHtml(description))
+    .replace(/{{TWITTER_IMAGE}}/g, 'https://solo-punk-rock.pages.dev/assets/og-default.jpg')
+    .replace(/{{ARTICLE_CARDS}}/g, articleCards)
+    // Navigation placeholders
+    .replace(/{{NAV_ACTUALIDAD}}/g, navLabels.actualidad)
+    .replace(/{{NAV_ESCENA}}/g, navLabels.escena)
+    .replace(/{{NAV_ARCHIVO}}/g, navLabels.archivo)
+    .replace(/{{NAV_CULTURA}}/g, navLabels.cultura)
+    .replace(/{{SKIP_TEXT}}/g, navLabels.skip)
+    .replace(/{{TOPLINE1}}/g, navLabels.topline1)
+    .replace(/{{TOPLINE2}}/g, navLabels.topline2)
+    .replace(/{{TAGLINE}}/g, navLabels.tagline)
+    .replace(/{{TICKER}}/g, navLabels.ticker)
+    .replace(/{{FOOTER_TEXT}}/g, navLabels.footer)
+    .replace(/{{EN_VERSION}}/g, navLabels.en_version);
+
+  // Inject JSON-LD
+  html = injectJsonLd(html, jsonLd);
 
   return html;
 }
@@ -274,6 +564,32 @@ async function build() {
 
     console.log(`  ✅ ${slug} (es + en)`);
   });
+
+  // Generate homepages
+  const homeEs = renderHomepage(HOME_ES, 'es', articles);
+  fs.writeFileSync(path.join(__dirname, '../es/index.html'), homeEs);
+  console.log(`  ✅ /es/index.html`);
+
+  const homeEn = renderHomepage(HOME_EN, 'en', articles);
+  fs.writeFileSync(path.join(__dirname, '../en/index.html'), homeEn);
+  console.log(`  ✅ /en/index.html`);
+
+  // Generate root index (redirect)
+  const rootIndex = `<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="0;url=/es/">
+  <link rel="canonical" href="/es/">
+  <title>SOLO PUNK ROCK</title>
+</head>
+<body>
+  <p>Entrando a <a href="/es/">SOLO PUNK ROCK</a>…</p>
+</body>
+</html>`;
+  fs.writeFileSync(ROOT_INDEX, rootIndex);
+  console.log(`  ✅ /index.html (redirect)`);
 
   // Generate sitemap
   const sitemap = generateSitemap(articles);
