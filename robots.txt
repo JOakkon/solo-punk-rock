@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://solo-punk-rock.pages.dev/sitemap.xml
