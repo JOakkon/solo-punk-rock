@@ -1,5 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-<url><loc>https://solo-punk-rock.pages.dev/es/</loc><xhtml:link rel="alternate" hreflang="es" href="https://solo-punk-rock.pages.dev/es/"/><xhtml:link rel="alternate" hreflang="en" href="https://solo-punk-rock.pages.dev/en/"/></url>
-<url><loc>https://solo-punk-rock.pages.dev/en/</loc><xhtml:link rel="alternate" hreflang="es" href="https://solo-punk-rock.pages.dev/es/"/><xhtml:link rel="alternate" hreflang="en" href="https://solo-punk-rock.pages.dev/en/"/></url>
+  <url>
+    <loc>https://solo-punk-rock.pages.dev/es/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solo-punk-rock.pages.dev/es/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solo-punk-rock.pages.dev/en/"/>
+  </url>
+  <url>
+    <loc>https://solo-punk-rock.pages.dev/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solo-punk-rock.pages.dev/es/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solo-punk-rock.pages.dev/en/"/>
+  </url>
+  <url>
+    <loc>https://solo-punk-rock.pages.dev/es/articulo/hazlo-tu-mismo-etica-punk/</loc>
+    <lastmod>2026-01-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solo-punk-rock.pages.dev/es/articulo/hazlo-tu-mismo-etica-punk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solo-punk-rock.pages.dev/en/articulo/hazlo-tu-mismo-etica-punk/"/>
+  </url>
+  <url>
+    <loc>https://solo-punk-rock.pages.dev/en/articulo/hazlo-tu-mismo-etica-punk/</loc>
+    <lastmod>2026-01-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solo-punk-rock.pages.dev/es/articulo/hazlo-tu-mismo-etica-punk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solo-punk-rock.pages.dev/en/articulo/hazlo-tu-mismo-etica-punk/"/>
+  </url>
+  <url>
+    <loc>https://solo-punk-rock.pages.dev/es/articulo/punk-argentino-memoria-barrio-resistencia/</loc>
+    <lastmod>2026-01-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solo-punk-rock.pages.dev/es/articulo/punk-argentino-memoria-barrio-resistencia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solo-punk-rock.pages.dev/en/articulo/punk-argentino-memoria-barrio-resistencia/"/>
+  </url>
+  <url>
+    <loc>https://solo-punk-rock.pages.dev/en/articulo/punk-argentino-memoria-barrio-resistencia/</loc>
+    <lastmod>2026-01-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://solo-punk-rock.pages.dev/es/articulo/punk-argentino-memoria-barrio-resistencia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://solo-punk-rock.pages.dev/en/articulo/punk-argentino-memoria-barrio-resistencia/"/>
+  </url>
 </urlset>
